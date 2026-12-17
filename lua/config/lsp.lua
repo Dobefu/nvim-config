@@ -62,6 +62,8 @@ vim.lsp.config('*', {
   root_markers = { '.git' },
 })
 
+vim.lsp.enable('templ')
+
 vim.lsp.enable('gopls')
 vim.lsp.config('gopls', {
   filetypes = {
@@ -72,6 +74,12 @@ vim.lsp.config('gopls', {
     'gotmpl',
     'go.html',
     'go.tmpl',
+    'templ',
+  },
+  settings = {
+    gopls = {
+      ["build.templateExtensions"] = { "templ" },
+    },
   },
 })
 
